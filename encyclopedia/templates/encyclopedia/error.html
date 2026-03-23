@@ -1,0 +1,17 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Error
+{% endblock %}
+
+{% block body %}
+    <h1>Page not found</h1>
+    <p>The <em>{{ title }}</em> page is not on the wiki</p>
+    <p>Go <a href="{% url 'index' %}">Home</a></p>
+    <h2>See another page</h2>
+    <ul>
+        {% for entry in entries %}
+            <li><a href="{% url 'entry' name=entry %}">{{ entry }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

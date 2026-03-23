@@ -1,0 +1,14 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    New Page
+{% endblock %}
+
+{% block body %}
+    <h1> Create New Page</h1>
+    <form action="{% url 'new_page' %}" method="post" class="new_page_form">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" class="btn btn-primary mt-3" value="Save">
+    </form>
+{% endblock %}

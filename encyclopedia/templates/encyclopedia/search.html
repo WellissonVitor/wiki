@@ -1,0 +1,20 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Search - {{ query }}
+{% endblock %}
+
+{% block body %}
+    {% if matching_entries %}  
+        <h1><em>{{ query }}</em> not found on the wiki.</h1>
+        <p>You might be searching for: </p>
+        <ul>
+            {% for entry in matching_entries %}
+                <li><a href="{% url 'entry' name=entry %}">{{ entry }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <h1>No correspondences with <em>{{ query }}</em></h1>
+        <p>Take me back <a href="{% url 'index' %}">home</a></p>
+    {% endif %}
+{% endblock %}
